@@ -1,74 +1,80 @@
-# enable Completion
-autoload -Uz compinit
-compinit
+# ========== Completion ==========
+# compinit: コマンド補完機能を初期化
+autoload -Uz compinit && compinit
 
-setopt COMPLETE_IN_WORD
-setopt NOBGNICE
-setopt APPEND_HISTORY
+# ========== History ==========
+# 複数ターミナル間で履歴共有、重複コマンド削除、頭にスペースの履歴は保存しない
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS EXTENDED_HISTORY
 
-# No Mailcheck
-MAILCHECK=0
+# ディレクトリ移動とナビゲーション
+setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS AUTO_MENU AUTO_LIST COMPLETE_IN_WORD CORRECT EXTENDED_GLOB INTERACTIVE_COMMENTS
 
-autoload colors
-colors
-PROMPT="%{${fg[green]}%}[%n@%m] %(!.#.$) %{${reset_color}%}"
-PROMPT2="%{${fg[green]}%}%_> %{${reset_color}%}"
-SPROMPT="%{${fg[red]}%}correct: %R -> %r [nyae]? %{${reset_color}%}"
-RPROMPT="%{${fg[green]}%}[%~]%{${reset_color}%}"
+HI========== Prompt with Git info ==========
+# Gitブランチ情報を表示: user@host:path (branch)
+HISTSIZE=50000
+SAVEHIST=50000
 
-case "${TERM}" in
-screen*|ansi*)
-        preexec()
-        {
-                echo -ne "\ek${1%% 2%% *}\e\\"
-        }
-        precmd()
-        {
-                echo -ne "\ek$(basename $SHELL) command > \e\\"
-        }
-        ;;
-esac
+# Prompt with Git info
+autoload -Uz vcs_info
+zstyle ':vcs_info:git:*' formats ' (%b)'
+se========== Aliases ==========
+# Navigation
+alias ll='ls -la' la='ls -la' ..='cd ..' ...='cd ../..'
 
-setopt correct
-zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+# Safety: confirm before dangerous operations
+alias rm='rm -i' cp='cp -i' mv='mv -i'
 
-# check duplication
-setopt hist_ignore_dups
-# share history 
-#setopt share_history
+# Git shortcuts
+alias g='git' gst='git status' gco='git checkout' gcm='git commit -m'
+alias gp='git push' gl='git pull' gd='git diff' ga='git add'
+alias glog='git log --oneline --graph'
 
-setopt auto_pushd
-setopt pushd_ignore_dups
-setopt print_eight_bit
-WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
-setopt hist_ignore_space
-
-# alias
+# ========== OS-specific ==========
+# macOS or Linux 固有の設定
 case "${OSTYPE}" in
-linux*)
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
-alias vi='vim'
-alias ll='ls -lat'
-alias h='history 25'
-alias j='jobs -l'
-;;
-darwin*)
-alias ls="ls -G"
-alias ll="ls -ltG"
-alias la="ls -latG"
-alias rm="rm -i"
-;;
+    darwin*)  alias ls='ls -G' o='open' ;;  # macOS: colorize ls, open shortcut
+    linux*)   alias ls='ls --color=auto' ;;
 esac
 
-if [ -z $ZDOTDIR ]; then
-  export ZDOTDIR=$HOME
-fi
+# ========== Completion styles ==========
+# 補完時に大文字小文字を区別しない
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+# ファイルタイプに応じた色付け
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# 複数候補はメニューで選択可能にする
+zstyle ':completion:*' menu select
 
-# history
-HISTFILE=$ZDOTDIR/.zhistory
-HISTSIZE=10000
-SAVEHIST=10000
+# ========== Environment variables ==========
+export EDITOR=vim
+export LESS='-R'                    # lessで色を表示
+export LANG=ja_JP.UTF-8
 
-eval "$(anyenv init -)"
+# ========== External tools initialization ==========
+# バージョン管理ツール (anyenv, asdf など)
+command -v anyenv >/dev/null && eval "$(anyenv init -)"
+[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ] && . /opt/homebrew/opt/asdf/libexec/asdf.sh
+
+# Homebrew (macOS)
+[[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# ローカル設定（.gitignoreで除外推奨）
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+# ========== Development tools ==========
+# Java (OpenJDK 17)
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+
+# Android SDK
+bindkey -e
+bindkey "^[[A" history-search-backward
+bindkey "^[[B" history-search-forward
+
+# External tools
+command -v anyenv >/dev/null && eval "$(anyenv init -)"
+[[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ] && . /opt/homebrew/opt/asdf/libexec/asdf.sh
+
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+export ANDROID_HOME=~/Library/Android/sdk
+export PATH=$ANDROID_HOME/platform-tools:$PATH:/opt/homebrew/bin:$PATH

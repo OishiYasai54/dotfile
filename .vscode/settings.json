@@ -1,0 +1,284 @@
+{
+  // ========== テーマとカラースキーム ==========
+  // VSCode テーマ、アイコン
+  "workbench.colorTheme": "Dark Taste",
+  "workbench.iconTheme": "vscode-icons",
+
+  // ========== フォント設定 ==========
+  // エディタフォント（日本語対応）
+  "editor.fontFamily": "Noto Sans JP, Menlo, Monaco, 'Courier New', monospace",
+  // フォントサイズ
+  "editor.fontSize": 16,
+  // フォントウェイト（太め）
+  "editor.fontWeight": "600",
+  // 行間隔
+  "editor.lineHeight": 1.6,
+
+  // ========== エディタの外観 ==========
+  // 行番号を表示
+  "editor.lineNumbers": "on",
+  // 相対行番号は表示しない
+  "editor.cursorStyle": "line",
+  "editor.cursorBlinking": "blink",
+  // ミニマップを非表示（画面を広く使う）
+  "editor.minimap.enabled": false,
+  // ルーラーを表示（80文字の列を表示）
+  "editor.rulers": [80],
+  // インデントガイドを表示
+  "editor.guides.indentation": true,
+  "editor.guides.bracketPairs": true,
+  // 末尾の空白を表示
+  "editor.renderWhitespace": "boundary",
+  // ワードラップを有効化
+  "editor.wordWrap": "on",
+
+  // ========== インデント設定 ==========
+  // 全言語でスペース 2 に統一
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.autoIndent": "full",
+
+  // ========== UI 設定 ==========
+  // サイドバーの位置
+  "workbench.sideBar.location": "left",
+  // ツリーのインデント幅
+  "workbench.tree.indent": 9,
+  // アクティビティバーの表示
+  "workbench.activityBar.visible": true,
+  // ステータスバーの表示
+  "workbench.statusBar.visible": true,
+  // エディタのヒント非表示
+  "workbench.editor.empty.hint": "hidden",
+  // スタートアップエディタなし
+  "workbench.startupEditor": "none",
+  // ファイルツリーのコンパクト表示
+  "explorer.compactFolders": true,
+  // ファイル削除確認なし
+  "explorer.confirmDelete": false,
+  // ドラッグ&ドロップ確認なし
+  "explorer.confirmDragAndDrop": false,
+  // 隠しファイル表示設定
+  "files.exclude": {
+    "**/.git": false,
+    "**/.DS_Store": true,
+    "**/__pycache__": true
+  },
+
+  // ========== ターミナル設定 ==========
+  // フォントサイズ
+  "terminal.integrated.fontSize": 16,
+  // フォントファミリー
+  "terminal.integrated.fontFamily": "Menlo, Monaco, 'Courier New', monospace",
+  // スクロールバック行数
+  "terminal.integrated.scrollback": 10000,
+  // 複数行貼り付けの警告を無視
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+
+  // ========== 保存時の動作 ==========
+  // 自動保存（フォーカスが変わったときに保存）
+  "files.autoSave": "onFocusChange",
+  // 末尾の空白を削除
+  "files.trimTrailingWhitespace": true,
+  // 最後に改行を追加
+  "files.insertFinalNewline": true,
+
+  // ========== 検索設定 ==========
+  // 検索除外パターン
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/dist": true,
+    "**/build": true
+  },
+
+  // ========== 言語別フォーマッター設定 ==========
+  // HTML
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "html.autoClosingTags": false,
+  "auto-close-tag.SublimeText3Mode": true,
+
+  // JavaScript / React
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+
+  // TypeScript / React
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.tabSize": 2
+  },
+
+  // Python
+  "[python]": {
+    "editor.formatOnType": true,
+    "editor.defaultFormatter": "ms-python.autopep8",
+    "editor.tabSize": 2
+  },
+  "python.analysis.typeCheckingMode": "strict",
+
+  // Ruby
+  "[ruby]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+
+  // CSS
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features",
+    "editor.tabSize": 2
+  },
+
+  // Vue
+  "[vue]": {
+    "editor.defaultFormatter": "Vue.volar",
+    "editor.tabSize": 2
+  },
+
+  // Go
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.tabSize": 2
+  },
+  "go.toolsManagement.autoUpdate": true,
+
+  // Rust
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.tabSize": 2
+  },
+
+  // C++
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.tabSize": 2
+  },
+
+  // PHP
+  "[php]": {
+    "editor.defaultFormatter": "bmewburn.vscode-intelephense-client",
+    "editor.tabSize": 2
+  },
+
+  // Markdown
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnPaste": false,
+    "editor.tabSize": 2
+  },
+
+  // JSON
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+
+  // Templ
+  "[templ]": {
+    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.tabSize": 2
+  },
+
+  // Svelte
+  "svelte.enable-ts-plugin": true,
+  "svelte.plugin.svelte.note-new-transformation": false,
+
+  // ========== フォーマッター設定 ==========
+  // デフォルトフォーマッター
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+
+  // Prettier 設定（スペース 2 に統一）
+  "prettier.semi": true,
+  "prettier.singleQuote": true,
+  "prettier.tabWidth": 2,
+  "prettier.jsxSingleQuote": true,
+
+  // PHP-CS-Fixer 設定
+  "php-cs-fixer.executablePath": "${extensionPath}/php-cs-fixer.phar",
+  "php-cs-fixer.lastDownload": 1748075479039,
+  "php-cs-fixer.autoFixBySemicolon": true,
+  "php-cs-fixer.formatHtml": true,
+  "php-cs-fixer.rules": "@PSR12",
+  "php-cs-fixer.allowRisky": true,
+  "php-cs-fixer.onsave": true,
+
+  // ========== ファイル操作 ==========
+  // ファイル移動時にインポート自動更新
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  // Makefile 設定
+  "makefile.configureOnOpen": true,
+
+  // ========== AI アシスタント設定 ==========
+  // GitHub Copilot は一部言語のみ有効
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "csharp": false,
+    "cpp": false,
+    "go": false,
+    "php": false
+  },
+  "github.copilot.chat.enable": false,
+  "github.copilot.chat.agent.thinkingTool": true,
+  "github.copilot.nextEditSuggestions.enabled": true,
+
+  // GitLens AI 設定
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+
+  // Gemini Code Assist 設定
+  "geminicodeassist.displayInlineContextHint": false,
+  "geminicodeassist.inlineSuggestions.enableAuto": true,
+  "geminicodeassist.project": "river-physics-h83hx",
+
+  // ========== その他の設定 ==========
+  // IntelliCode 設定
+  "editor.suggestSelection": "first",
+  "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+
+  // アクセシビリティ
+  "editor.accessibilitySupport": "off",
+
+  // 差分エディタのコードレンズ
+  "diffEditor.codeLens": true,
+
+  // ウィンドウズーム
+  "window.zoomLevel": -0.01,
+  "chat.editor.fontSize": 16,
+
+  // 新しいバージョン通知
+  "update.showReleaseNotes": false,
+  "vsicons.dontShowNewVersionMessage": true,
+
+  // ウィンドウサイズ
+  "window.newWindowDimensions": "inherit",
+
+  // HTTP設定
+  "http.systemCertificatesNode": true,
+
+  // セカンダリサイドバーの表示
+  "workbench.secondarySideBar.defaultVisibility": "hidden"
+}
